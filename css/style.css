@@ -32,6 +32,6 @@
     border-bottom: solid 3px transparent;
 }
 #menu a:hover{
-    border-bottom: solid 3px #fec400; /*quando passa o mouse em cima do link vai aparecer um negocio em baixo*/
+    border-bottom: solid 3px #d10050; /*quando passa o mouse em cima do link vai aparecer um negocio em baixo*/
     transition: all 0.7s ; /* tempo pra aparecer o efeito (a linha)*/
 }
