@@ -1,587 +1,694 @@
-*{
+/* ===========================
+   RESET
+=========================== */
+
+/* Zera a borda de todos os elementos */
+* {
     border: 0;
+    /* Zera a margem externa de todos os elementos */
     margin: 0;
+    /* Zera o espaçamento interno de todos os elementos */
     padding: 0;
+    /* Faz o tamanho total incluir padding e border (não crescer além do definido) */
     box-sizing: border-box;
+    /* Define a fonte padrão do site inteiro */
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
-/* HEADER */
+/* ===========================
+   BODY
+=========================== */
 
-#header{
-    background-color: rgba(173, 32, 3, 0.92);
+body {
+    /* Cor de fundo cinza claro para a página toda */
+    background-color: #f5f5f5;
+}
 
+/* ===========================
+   HEADER
+=========================== */
+
+#header {
+    /* Fundo amarelo da marca no cabeçalho */
+    background-color: #ffc803;
+    /* Ativa o flexbox no header */
     display: flex;
+    /* Itens em linha (logo + menu lado a lado) */
     flex-direction: row;
+    /* Centraliza os itens horizontalmente */
     justify-content: center;
+    /* Centraliza os itens verticalmente */
     align-items: center;
-
+    /* Espaço entre o logo e o menu */
     gap: 50px;
-
-    padding: 0 100px;
-
+    /* Espaçamento interno: 10px em cima/baixo, 100px nas laterais */
+    padding: 10px 100px;
+    /* Posiciona o header em cima de tudo (sobrepõe o banner) */
     position: absolute;
+    /* Cola no topo da página */
     top: 0;
+    /* Cola na esquerda da página */
     left: 0;
-
+    /* Ocupa toda a largura da tela */
     width: 100%;
-
+    /* Garante que o header fique acima de outros elementos */
     z-index: 10;
-
+    /* Efeito de desfoque no fundo atrás do header */
     backdrop-filter: blur(5px);
 }
 
-#logo{
-    width: 100px;
+/* ===========================
+   LOGO
+=========================== */
+
+#logo {
+    /* Largura fixa da imagem do logo */
+    width: 180px;
+    /* Alinha o logo ao topo dentro do flex (não estica verticalmente) */
+    align-self: flex-start;
 }
 
-#menu{
+/* ===========================
+   MENU
+=========================== */
+
+#menu {
+    /* Ativa flexbox no menu para deixar os links em linha */
     display: flex;
+    /* Espaço entre cada link do menu */
     gap: 20px;
+    /* Centraliza os links horizontalmente */
     justify-content: center;
+    /* Permite quebrar linha se a tela for pequena */
+    flex-wrap: wrap;
 }
 
-#menu a{
-    color: rgba(250, 250, 250, 0.973);
-
+#menu a {
+    /* Cor escura do texto dos links */
+    color: #260d0d;
+    /* Remove o sublinhado padrão dos links */
     text-decoration: none;
-
+    /* Tamanho da fonte dos itens do menu */
     font-size: 24px;
-
+    /* Espaço interno ao redor do texto do link */
     padding: 8px 14px;
-
+    /* Borda inferior invisível (reserva espaço pro hover) */
     border-bottom: solid 3px transparent;
-
+    /* Transição suave de 0.3s para o efeito hover */
     transition: 0.3s;
-
+    /* Arredonda os cantos do fundo do link */
     border-radius: 8px;
 }
 
-#menu a:hover{
+#menu a:hover {
+    /* Fundo branco ao passar o mouse */
     background-color: rgb(255, 255, 255);
-
+    /* Texto preto no hover */
     color: black;
-
-    border-bottom: solid 5px #c50000;
+    /* Borda inferior escura aparece no hover (efeito de destaque) */
+    border-bottom: solid 5px #260d0d;
 }
 
-/* BANNER */
+/* ===========================
+   BANNER
+=========================== */
 
-#background{
+#background {
+    /* Permite posicionar elementos filhos (texto, overlay) em cima da imagem */
     position: relative;
 }
 
-#background::before{
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
+#background img {
+    /* Imagem ocupa toda a largura da tela */
     width: 100%;
-    height: 100%;
-
-    background-color: rgba(0,0,0,0.45);
-
-    z-index: 1;
-}
-
-#background img{
-    width: 100%;
-
+    /* Altura fixa do banner */
     height: 650px;
-
+    /* Recorta a imagem para preencher o espaço sem distorcer */
     object-fit: cover;
-
+    /* Foca a imagem na parte inferior central */
     object-position: center bottom;
-
+    /* Remove espaço extra embaixo da imagem (padrão de imagens inline) */
     display: block;
 }
 
-/* TEXTO DO BANNER */
-
-#banner-text{
+#background::before {
+    /* Necessário para o pseudo-elemento aparecer */
+    content: "";
+    /* Permite posicionar sobre a imagem */
     position: absolute;
+    /* Cola no topo do banner */
+    top: 0;
+    /* Cola na esquerda do banner */
+    left: 0;
+    /* Ocupa toda a largura do banner */
+    width: 100%;
+    /* Ocupa toda a altura do banner */
+    height: 100%;
+    /* Overlay preto semitransparente para escurecer a foto e destacar o texto */
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Fica acima da imagem mas abaixo do texto */
+    z-index: 1;
+}
 
+/* ===========================
+   BANNER TEXT
+=========================== */
+
+#banner-text {
+    /* Permite posicionar o texto em cima do banner */
+    position: absolute;
+    /* Começa a 50% do topo do banner */
     top: 50%;
+    /* Distância da esquerda da tela */
     left: 8%;
-
+    /* Sobe metade da própria altura para centralizar verticalmente */
     transform: translateY(-50%);
-
+    /* Texto branco para contraste com o overlay escuro */
     color: white;
-
+    /* Fica acima do overlay */
     z-index: 2;
 }
 
-#banner-text h1{
+#banner-text h1 {
+    /* Título grande e impactante */
     font-size: 60px;
-
+    /* Limita a largura do título para não ficar muito largo */
     max-width: 600px;
-
+    /* Espaço abaixo do título antes do parágrafo */
     margin-bottom: 20px;
-
-    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    /* Sombra no texto para melhorar leitura sobre a imagem */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
 }
 
-#banner-text p{
+#banner-text p {
+    /* Subtítulo de tamanho médio */
     font-size: 24px;
-
+    /* Espaço abaixo do parágrafo antes do botão */
     margin-bottom: 25px;
-
-    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    /* Sombra no texto para melhorar leitura sobre a imagem */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
 }
 
-#banner-text button{
-    background-color: #c50000;
-
-    color: white;
-
+#banner-text button {
+    /* Fundo amarelo da marca no botão de chamada para ação */
+    background-color: #ffc803;
+    /* Texto escuro para contraste com o fundo amarelo */
+    color: #260d0d;
+    /* Espaçamento interno do botão */
     padding: 15px 30px;
-
+    /* Fonte maior para o botão de destaque */
     font-size: 20px;
-
+    /* Arredonda os cantos do botão */
     border-radius: 10px;
-
+    /* Cursor de mãozinha ao passar o mouse (indica clicável) */
     cursor: pointer;
-
+    /* Transição suave para o efeito hover */
     transition: 0.3s;
 }
 
-#banner-text button:hover{
-    background-color: #ff2b2b;
-
+#banner-text button:hover {
+    /* Aumenta levemente o botão ao passar o mouse */
     transform: scale(1.05);
 }
 
-/* SEARCH */
-
-#search{
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    background-color: #ffffff;
-
-    padding: 4px 8px;
-
-    border-radius: 10px;
-
-    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-}
-
-/* FOOTER */
-
-#footer{
-    background-color: rgba(173, 32, 3, 0.92);
-
-    color: white;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: 25px;
-
-    padding: 40px 20px;
-}
-
-#footer-links{
-    display: flex;
-
-    gap: 30px;
-
-    flex-wrap: wrap;
-
-    justify-content: center;
-}
-
-#footer-links a{
-    color: white;
-
-    text-decoration: none;
-
-    font-size: 20px;
-
-    font-weight: bold;
-
-    transition: 0.3s;
-
-    padding: 5px 10px;
-
-    border-radius: 8px;
-}
-
-#footer-links a:hover{
-    background-color: rgb(255, 255, 255);
-
-    color: black;
-}
-
-/* SOCIAL */
-
-#footer-social{
-    text-align: center;
-}
-
-#icons{
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    gap: 15px;
-
-    margin-top: 15px;
-
-    flex-wrap: wrap;
-}
-
-#icons a{
-    color: white;
-
-    text-decoration: none;
-
-    background-color: rgba(255,255,255,0.1);
-
-    padding: 12px 18px;
-
-    border-radius: 10px;
-
-    transition: 0.3s;
-
-    width: 130px;
-
-    text-align: center;
-
-    font-weight: bold;
-}
-
-#icons a:hover{
-    background-color: rgb(255, 255, 255);
-
-    color: black;
-
-    transform: translateY(-3px);
-}
-
-/* LINHA */
-
-#footer hr{
-    width: 100%;
-
-    border: solid 1px rgba(255,255,255,0.2);
-}
-
-/* COPYRIGHT */
-
-#footer p{
-    font-size: 14px;
-
-    text-align: center;
-
-    opacity: 0.8;
-}
-
-
-separação
-
-*{
-    margin: 0;
-    padding: 0;
-
-    box-sizing: border-box;
-
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-/* BODY */
-
-body{
-    background-color: #f5f5f5;
-}
-
-/* HEADER */
-
-#header{
-    background-color: #b30000;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    gap: 50px;
-
-    padding: 10px 50px;
-}
-
-/* LOGO */
-
-#logo{
-    width: 85px;
-}
-
-/* MENU */
-
-#menu{
-    display: flex;
-
-    gap: 20px;
-
-    flex-wrap: wrap;
-}
-
-#menu a{
-    color: white;
-
-    text-decoration: none;
-
-    font-size: 22px;
-
-    transition: 0.3s;
-}
-
-#menu a:hover{
-    color: yellow;
-}
-
-/* BANNER */
-
-#banner{
-    position: relative;
-}
-
-#banner img{
-    width: 100%;
-
-    height: 500px;
-
-    object-fit: cover;
-
-    display: block;
-}
-
-/* ESCURECER IMAGEM */
-
-#banner::before{
-    content: "";
-
-    position: absolute;
-
-    width: 100%;
-    height: 100%;
-
-    background-color: rgba(0,0,0,0.5);
-
-    z-index: 1;
-}
-
-/* TEXTO */
-
-#banner-text{
-    position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    z-index: 2;
-
-    color: white;
-
-    text-align: center;
-}
-
-#banner-text h1{
-    font-size: 60px;
-
-    margin-bottom: 15px;
-}
-
-#banner-text p{
-    font-size: 24px;
-}
-
-/* HISTÓRIA */
-
-#history{
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    gap: 50px;
-
+/* ===========================
+   CATEGORIAS
+=========================== */
+
+#categories {
+    /* Fundo bege/dourado claro para diferenciar a seção */
+    background-color: #eedfaa;
+    /* Espaçamento interno generoso em cima/baixo e nas laterais */
     padding: 70px 50px;
-
-    flex-wrap: wrap;
-}
-
-/* TEXTO */
-
-#history-text{
-    width: 500px;
-}
-
-#history-text h2{
-    font-size: 45px;
-
-    color: #b30000;
-
-    margin-bottom: 20px;
-}
-
-#history-text p{
-    font-size: 20px;
-
-    margin-bottom: 20px;
-
-    color: rgb(70,70,70);
-
-    line-height: 1.6;
-}
-
-/* IMAGEM */
-
-#history-image{
-    width: 450px;
-
-    border-radius: 20px;
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-/* EQUIPE */
-
-#team{
-    background-color: white;
-
-    padding: 70px 30px;
-
+    /* Centraliza o título e o grid */
     text-align: center;
 }
 
-#team h2{
-    font-size: 50px;
-
-    color: #b30000;
-
+#categories h2 {
+    /* Título grande da seção de categorias */
+    font-size: 45px;
+    /* Cor escura do título */
+    color: #260d0d;
+    /* Espaço abaixo do título antes dos cards */
     margin-bottom: 40px;
 }
 
-/* CARDS */
-
-#team-cards{
+#categories-grid {
+    /* Flexbox para organizar os cards lado a lado */
     display: flex;
-
+    /* Centraliza os cards horizontalmente */
     justify-content: center;
-
-    gap: 30px;
-
+    /* Espaço entre os cards */
+    gap: 25px;
+    /* Permite quebrar linha se não couber na tela */
     flex-wrap: wrap;
 }
 
-/* CARD */
-
-.team-card{
-    background-color: #f5f5f5;
-
-    width: 280px;
-
-    padding: 25px;
-
+.category-card {
+    /* Necessário para posicionar o overlay e o texto sobre a imagem */
+    position: relative;
+    /* Largura fixa dos cards de categoria */
+    width: 200px;
+    /* Altura fixa dos cards de categoria */
+    height: 200px;
+    /* Arredonda os cantos do card */
     border-radius: 20px;
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-
+    /* Esconde o que ultrapassar o tamanho do card (imagem não vaza) */
+    overflow: hidden;
+    /* Sombra suave para dar profundidade ao card */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* Cursor de mãozinha para indicar que é clicável */
+    cursor: pointer;
+    /* Transição suave para o efeito hover */
     transition: 0.3s;
 }
 
-.team-card:hover{
-    transform: translateY(-8px);
+.category-card:hover {
+    /* Sombra mais intensa ao passar o mouse */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* FOTO */
-
-.team-card img{
-    width: 120px;
-
-    height: 120px;
-
-    border-radius: 50%;
-
+.category-card img {
+    /* Imagem ocupa toda a largura do card */
+    width: 100%;
+    /* Imagem ocupa toda a altura do card */
+    height: 100%;
+    /* Recorta a imagem para preencher sem distorcer */
     object-fit: cover;
+    /* Remove espaço extra embaixo da imagem */
+    display: block;
+}
 
+.category-card::before {
+    /* Necessário para o pseudo-elemento aparecer */
+    content: "";
+    /* Permite sobrepor a imagem */
+    position: absolute;
+    /* Cola no topo do card */
+    top: 0;
+    /* Cola na esquerda do card */
+    left: 0;
+    /* Ocupa toda a largura do card */
+    width: 100%;
+    /* Ocupa toda a altura do card */
+    height: 100%;
+    /* Overlay escuro semitransparente para destacar o texto sobre a imagem */
+    background-color: rgba(39, 39, 39, 0.45);
+    /* Fica acima da imagem mas abaixo do texto */
+    z-index: 1;
+}
+
+.category-card h3 {
+    /* Permite posicionar o título dentro do card */
+    position: absolute;
+    /* Posiciona o título na parte inferior do card */
+    bottom: 18px;
+    /* Ocupa toda a largura para centralizar o texto */
+    left: 0;
+    right: 0;
+    /* Centraliza o texto do título */
+    text-align: center;
+    /* Texto branco para contraste com o overlay */
+    color: white;
+    /* Tamanho da fonte do nome da categoria */
+    font-size: 22px;
+    /* Sombra para melhorar leitura do texto sobre a imagem */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    /* Fica acima do overlay */
+    z-index: 2;
+}
+
+/* ===========================
+   DIFERENCIAIS
+=========================== */
+
+#features {
+    /* Fundo amarelo mais claro para diferenciar da seção anterior */
+    background-color: #ffefb5;
+    /* Espaçamento interno generoso */
+    padding: 70px 50px;
+    /* Centraliza o título e o grid */
+    text-align: center;
+}
+
+#features h2 {
+    /* Título grande da seção de diferenciais */
+    font-size: 45px;
+    /* Cor escura do título */
+    color: #260d0d;
+    /* Espaço abaixo do título antes dos cards */
+    margin-bottom: 40px;
+}
+
+#features-grid {
+    /* Flexbox para organizar os cards lado a lado */
+    display: flex;
+    /* Centraliza os cards horizontalmente */
+    justify-content: center;
+    /* Espaço entre os cards */
+    gap: 25px;
+    /* Permite quebrar linha se não couber na tela */
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    /* Necessário para posicionar overlay e texto sobre a imagem */
+    position: relative;
+    /* Largura um pouco maior que os cards de categoria */
+    width: 260px;
+    /* Altura fixa dos cards de diferenciais */
+    height: 200px;
+    /* Arredonda os cantos do card */
+    border-radius: 20px;
+    /* Esconde o que ultrapassar o tamanho do card */
+    overflow: hidden;
+    /* Sombra suave para dar profundidade */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* Cursor de mãozinha para indicar clicável */
+    cursor: pointer;
+    /* Transição suave para o efeito hover */
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    /* Sombra mais intensa ao passar o mouse */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card img {
+    /* Imagem ocupa toda a largura do card */
+    width: 100%;
+    /* Imagem ocupa toda a altura do card */
+    height: 100%;
+    /* Recorta a imagem para preencher sem distorcer */
+    object-fit: cover;
+    /* Remove espaço extra embaixo da imagem */
+    display: block;
+}
+
+.feature-card::before {
+    /* Necessário para o pseudo-elemento aparecer */
+    content: "";
+    /* Permite sobrepor a imagem */
+    position: absolute;
+    /* Cola no topo do card */
+    top: 0;
+    /* Cola na esquerda do card */
+    left: 0;
+    /* Ocupa toda a largura do card */
+    width: 100%;
+    /* Ocupa toda a altura do card */
+    height: 100%;
+    /* Overlay preto mais escuro que o de categorias */
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Fica acima da imagem mas abaixo do texto */
+    z-index: 1;
+}
+
+.feature-card h3 {
+    /* Permite posicionar o título dentro do card */
+    position: absolute;
+    /* Posiciona na parte inferior do card */
+    bottom: 18px;
+    /* Ocupa toda a largura para centralizar */
+    left: 0;
+    right: 0;
+    /* Centraliza o texto */
+    text-align: center;
+    /* Texto branco sobre o overlay escuro */
+    color: white;
+    /* Fonte ligeiramente menor que nos cards de categoria */
+    font-size: 20px;
+    /* Sombra para melhorar leitura */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    /* Fica acima do overlay */
+    z-index: 2;
+}
+
+/* ===========================
+   HISTORY
+=========================== */
+
+#history {
+    /* Flexbox para colocar texto e imagem lado a lado */
+    display: flex;
+    /* Centraliza os itens horizontalmente */
+    justify-content: center;
+    /* Centraliza os itens verticalmente */
+    align-items: center;
+    /* Espaço entre o texto e a imagem */
+    gap: 50px;
+    /* Espaçamento interno generoso */
+    padding: 70px 50px;
+    /* Permite empilhar verticamente em telas menores */
+    flex-wrap: wrap;
+}
+
+#history-text {
+    /* Largura máxima do bloco de texto da história */
+    width: 500px;
+}
+
+#history-text h2 {
+    /* Título grande da seção */
+    font-size: 45px;
+    /* Vermelho escuro para o título */
+    color: #b30000;
+    /* Espaço abaixo do título antes do texto */
     margin-bottom: 20px;
 }
 
-/* TEXTOS */
-
-.team-card h3{
-    font-size: 28px;
-
-    margin-bottom: 10px;
+#history-text p {
+    /* Tamanho confortável para leitura */
+    font-size: 20px;
+    /* Espaço entre parágrafos */
+    margin-bottom: 20px;
+    /* Cor escura para o texto corrido */
+    color: #260d0d;
+    /* Altura de linha para facilitar a leitura */
+    line-height: 1.6;
 }
 
-.team-card p{
-    font-size: 18px;
-
-    color: gray;
+#history-image {
+    /* Largura da imagem da seção de história */
+    width: 450px;
+    /* Arredonda os cantos da imagem */
+    border-radius: 20px;
+    /* Sombra para dar profundidade à imagem */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* FOOTER */
+/* ===========================
+   TEAM
+=========================== */
 
-#footer{
-    background-color: #b30000;
+#team {
+    /* Fundo branco para contrastar com as seções anteriores */
+    background-color: white;
+    /* Espaçamento interno generoso */
+    padding: 70px 30px;
+    /* Centraliza título e cards */
+    text-align: center;
+}
 
-    color: white;
+#team h2 {
+    /* Título bem grande da seção de equipe */
+    font-size: 50px;
+    /* Vermelho escuro para o título */
+    color: #b30000;
+    /* Espaço abaixo do título antes dos cards */
+    margin-bottom: 40px;
+}
 
+#team-cards {
+    /* Flexbox para organizar os cards lado a lado */
     display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: 20px;
-
-    padding: 35px;
-}
-
-/* LINKS */
-
-#footer-links{
-    display: flex;
-
-    gap: 20px;
-
+    /* Centraliza os cards */
+    justify-content: center;
+    /* Espaço entre os cards */
+    gap: 30px;
+    /* Permite quebrar linha em telas menores */
     flex-wrap: wrap;
 }
 
-#footer-links a{
-    color: white;
-
-    text-decoration: none;
-
-    font-size: 20px;
-
+.team-card {
+    /* Fundo cinza claro do card de membro da equipe */
+    background-color: #f5f5f5;
+    /* Largura fixa do card */
+    width: 280px;
+    /* Espaçamento interno do card */
+    padding: 25px;
+    /* Arredonda os cantos do card */
+    border-radius: 20px;
+    /* Sombra suave para dar profundidade */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* Transição suave para o efeito hover */
     transition: 0.3s;
 }
 
-#footer-links a:hover{
-    color: yellow;
+.team-card:hover {
+    /* Sobe o card levemente ao passar o mouse */
+    transform: translateY(-8px);
 }
 
-/* COPYRIGHT */
+.team-card img {
+    /* Foto do membro em tamanho fixo */
+    width: 120px;
+    height: 120px;
+    /* Torna a imagem circular */
+    border-radius: 50%;
+    /* Recorta a foto para preencher o círculo sem distorcer */
+    object-fit: cover;
+    /* Espaço abaixo da foto antes do nome */
+    margin-bottom: 20px;
+}
 
-#footer p{
+.team-card h3 {
+    /* Nome do membro em destaque */
+    font-size: 28px;
+    /* Espaço abaixo do nome antes do cargo */
+    margin-bottom: 10px;
+}
+
+.team-card p {
+    /* Cargo/descrição em fonte menor */
+    font-size: 18px;
+    /* Cor cinza para diferenciar do nome */
+    color: gray;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+#footer {
+    /* Fundo amarelo da marca no rodapé */
+    background-color: #ffc803;
+    /* Cor escura do texto do rodapé */
+    color: #260d0d;
+    /* Flexbox para empilhar os blocos do rodapé */
+    display: flex;
+    /* Empilha links, social e copyright verticalmente */
+    flex-direction: column;
+    /* Centraliza horizontalmente */
+    align-items: center;
+    /* Espaço entre cada bloco do rodapé */
+    gap: 25px;
+    /* Espaçamento interno do rodapé */
+    padding: 40px 20px;
+}
+
+#footer-links {
+    /* Flexbox para links lado a lado */
+    display: flex;
+    /* Espaço entre os links */
+    gap: 30px;
+    /* Permite quebrar linha em telas menores */
+    flex-wrap: wrap;
+    /* Centraliza os links */
+    justify-content: center;
+}
+
+#footer-links a {
+    /* Cor escura dos links do rodapé */
+    color: #260d0d;
+    /* Remove sublinhado dos links */
+    text-decoration: none;
+    /* Tamanho da fonte dos links */
+    font-size: 20px;
+    /* Negrito para os links do rodapé */
+    font-weight: bold;
+    /* Transição suave para o hover */
+    transition: 0.3s;
+    /* Espaçamento interno para área clicável maior */
+    padding: 5px 10px;
+    /* Arredonda os cantos do fundo do link */
+    border-radius: 8px;
+}
+
+#footer-links a:hover {
+    /* Fundo branco ao passar o mouse */
+    background-color: rgb(255, 255, 255);
+    /* Texto preto no hover */
+    color: black;
+}
+
+/* ===========================
+   SOCIAL / ICONS
+=========================== */
+
+#footer-social {
+    /* Centraliza o bloco de redes sociais */
+    text-align: center;
+}
+
+#icons {
+    /* Flexbox para ícones lado a lado */
+    display: flex;
+    /* Centraliza horizontalmente */
+    justify-content: center;
+    /* Centraliza verticalmente */
+    align-items: center;
+    /* Espaço entre os ícones */
+    gap: 15px;
+    /* Espaço acima dos ícones (separa do título das redes) */
+    margin-top: 15px;
+    /* Permite quebrar linha em telas menores */
+    flex-wrap: wrap;
+}
+
+#icons a {
+    /* Cor escura dos links de redes sociais */
+    color: #260d0d;
+    /* Remove sublinhado */
+    text-decoration: none;
+    /* Fundo levemente branco translúcido */
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Espaçamento interno dos botões de rede social */
+    padding: 12px 18px;
+    /* Arredonda os cantos */
+    border-radius: 10px;
+    /* Transição suave para o hover */
+    transition: 0.3s;
+    /* Largura fixa para deixar os botões iguais */
+    width: 130px;
+    /* Centraliza o texto dentro do botão */
+    text-align: center;
+    /* Negrito no nome da rede social */
+    font-weight: bold;
+}
+
+#icons a:hover {
+    /* Fundo branco ao passar o mouse */
+    background-color: rgb(255, 255, 255);
+    /* Texto preto no hover */
+    color: black;
+    /* Sobe levemente o ícone ao passar o mouse */
+    transform: translateY(-3px);
+}
+
+/* ===========================
+   FOOTER DIVIDER
+=========================== */
+
+#footer hr {
+    /* Linha divisória ocupa toda a largura do rodapé */
+    width: 100%;
+    /* Linha fina semitransparente como separador visual */
+    border: solid 1px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   COPYRIGHT
+=========================== */
+
+#footer p {
+    /* Fonte pequena para o texto de copyright */
     font-size: 14px;
-
+    /* Centraliza o texto */
+    text-align: center;
+    /* Cor escura do texto */
+    color: #260d0d;
+    /* Levemente transparente para parecer secundário */
     opacity: 0.8;
 }
