@@ -30,19 +30,19 @@ body {
 
 #header {
     /* Fundo amarelo da marca no cabeçalho */
-    background-color: #ffc803;
+    background-color: #f3d191;
     /* Ativa o flexbox no header */
     display: flex;
     /* Itens em linha (logo + menu lado a lado) */
     flex-direction: row;
     /* Centraliza os itens horizontalmente */
-    justify-content: center;
+    justify-content: space-between;
     /* Centraliza os itens verticalmente */
     align-items: center;
     /* Espaço entre o logo e o menu */
-    gap: 50px;
+    gap: 100px;
     /* Espaçamento interno: 10px em cima/baixo, 100px nas laterais */
-    padding: 10px 100px;
+    padding: 10px 50px;
     /* Posiciona o header em cima de tudo (sobrepõe o banner) */
     position: absolute;
     /* Cola no topo da página */
@@ -66,6 +66,7 @@ body {
     width: 180px;
     /* Alinha o logo ao topo dentro do flex (não estica verticalmente) */
     align-self: flex-start;
+    justify-content: flex-start;
 }
 
 /* ===========================
@@ -85,11 +86,11 @@ body {
 
 #menu a {
     /* Cor escura do texto dos links */
-    color: #260d0d;
+    color: #31180a;
     /* Remove o sublinhado padrão dos links */
     text-decoration: none;
     /* Tamanho da fonte dos itens do menu */
-    font-size: 24px;
+    font-size: 20px;
     /* Espaço interno ao redor do texto do link */
     padding: 8px 14px;
     /* Borda inferior invisível (reserva espaço pro hover) */
@@ -102,7 +103,7 @@ body {
 
 #menu a:hover {
     /* Fundo branco ao passar o mouse */
-    background-color: rgb(255, 255, 255);
+    background-color: rgb(197, 161, 82);
     /* Texto preto no hover */
     color: black;
     /* Borda inferior escura aparece no hover (efeito de destaque) */
@@ -191,7 +192,7 @@ body {
 
 #banner-text button {
     /* Fundo amarelo da marca no botão de chamada para ação */
-    background-color: #ffc803;
+    background-color: #f3d191;
     /* Texto escuro para contraste com o fundo amarelo */
     color: #260d0d;
     /* Espaçamento interno do botão */
@@ -563,7 +564,7 @@ body {
 
 #footer {
     /* Fundo amarelo da marca no rodapé */
-    background-color: #ffc803;
+    background-color: #f3d191;
     /* Cor escura do texto do rodapé */
     color: #260d0d;
     /* Flexbox para empilhar os blocos do rodapé */

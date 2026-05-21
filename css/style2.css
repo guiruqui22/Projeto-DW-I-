@@ -1,0 +1,164 @@
+* {
+    border: 0;
+    /* Zera a margem externa de todos os elementos */
+    margin: 0;
+    /* Zera o espaçamento interno de todos os elementos */
+    padding: 0;
+    /* Faz o tamanho total incluir padding e border (não crescer além do definido) */
+    box-sizing: border-box;
+    /* Define a fonte padrão do site inteiro */
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body{
+    background: color #f5f5f5;;
+}
+#cabeca {
+background-color: #f3d191;
+    /* Ativa o flexbox no header */
+    display: flex;
+    /* Itens em linha (logo + menu lado a lado) */
+    flex-direction: row;
+    /* Centraliza os itens horizontalmente */
+    justify-content: space-between;
+    /* Centraliza os itens verticalmente */
+    align-items: center;
+    /* Espaço entre o logo e o menu */
+    gap: 100px;
+    /* Espaçamento interno: 10px em cima/baixo, 100px nas laterais */
+    padding: 10px 50px;
+    /* Posiciona o header em cima de tudo (sobrepõe o banner) */
+    position: absolute;
+    /* Cola no topo da página */
+    top: 0;
+    /* Cola na esquerda da página */
+    left: 0;
+    /* Ocupa toda a largura da tela */
+    width: 100%;
+    /* Garante que o header fique acima de outros elementos */
+    z-index: 10;
+    /* Efeito de desfoque no fundo atrás do header */
+    backdrop-filter: blur(5px);
+}
+
+#logo {
+    /* Largura fixa da imagem do logo */
+    width: 180px;
+    /* Alinha o logo ao topo dentro do flex (não estica verticalmente) */
+    align-self: flex-start;
+    justify-content: flex-start;
+}
+
+/* ===========================
+   MENU
+=========================== */
+
+#menu {
+    /* Ativa flexbox no menu para deixar os links em linha */
+    display: flex;
+    /* Espaço entre cada link do menu */
+    gap: 20px;
+    /* Centraliza os links horizontalmente */
+    justify-content: center;
+    /* Permite quebrar linha se a tela for pequena */
+    flex-wrap: wrap;
+}
+menu a {
+    /* Cor escura do texto dos links */
+    color: #31180a;
+    /* Remove o sublinhado padrão dos links */
+    text-decoration: none;
+    /* Tamanho da fonte dos itens do menu */
+    font-size: 20px;
+    /* Espaço interno ao redor do texto do link */
+    padding: 8px 14px;
+    /* Borda inferior invisível (reserva espaço pro hover) */
+    border-bottom: solid 3px transparent;
+    /* Transição suave de 0.3s para o efeito hover */
+    transition: 0.3s;
+    /* Arredonda os cantos do fundo do link */
+    border-radius: 8px;
+}
+
+#menu a:hover {
+    /* Fundo branco ao passar o mouse */
+    background-color: rgb(197, 161, 82);
+    /* Texto preto no hover */
+    color: black;
+    /* Borda inferior escura aparece no hover (efeito de destaque) */
+    border-bottom: solid 5px #260d0d;
+}
+
+#banner {
+    /* Permite posicionar elementos filhos (texto, overlay) em cima da imagem */
+    position: relative;
+}
+
+#banner img {
+    padding: px 50px;
+    /* Imagem ocupa toda a largura da tela */
+    width: 100%;
+    /* Altura fixa do banner */
+    height: 600px;
+}
+
+/* ===========================
+   BANNER TEXT
+=========================== */
+
+#btext {
+    /* Permite posicionar o texto em cima do banner */
+    position: absolute;
+    /* Começa a 50% do topo do banner */
+    top: 50%;
+    /* Distância da esquerda da tela */
+    left: 8%;
+    /* Sobe metade da própria altura para centralizar verticalmente */
+    transform: translateY(-50%);
+    /* Texto branco para contraste com o overlay escuro */
+    color: white;
+    /* Fica acima do overlay */
+    z-index: 2;
+}
+
+#btext h1 {
+    /* Título grande e impactante */
+    font-size: 45px;
+    /* Limita a largura do título para não ficar muito largo */
+    max-width: 600px;
+    /* Espaço abaixo do título antes do parágrafo */
+    margin-bottom: 20px;
+    
+}
+
+#btext p {
+    /* Subtítulo de tamanho médio */
+    font-size: 15px;
+    /* Espaço abaixo do parágrafo antes do botão */
+    margin-bottom: 25px;
+    max-width: 250px;
+    /* Sombra no texto para melhorar leitura sobre a imagem */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+#btext button {
+    /* Fundo amarelo da marca no botão de chamada para ação */
+    background-color: #f3d191;
+    /* Texto escuro para contraste com o fundo amarelo */
+    color: #260d0d;
+    /* Espaçamento interno do botão */
+    padding: 15px 30px;
+    /* Fonte maior para o botão de destaque */
+    font-size: 20px;
+    /* Arredonda os cantos do botão */
+    border-radius: 10px;
+    /* Cursor de mãozinha ao passar o mouse (indica clicável) */
+    cursor: pointer;
+    /* Transição suave para o efeito hover */
+    transition: 0.3s;
+}
+
+#btext button:hover {
+    /* Aumenta levemente o botão ao passar o mouse */
+    transform: scale(1.05);
+}
