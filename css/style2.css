@@ -1,164 +1,269 @@
+/* Zera margem, espaçamento e borda de todos os elementos */
 * {
-    border: 0;
-    /* Zera a margem externa de todos os elementos */
     margin: 0;
-    /* Zera o espaçamento interno de todos os elementos */
     padding: 0;
-    /* Faz o tamanho total incluir padding e border (não crescer além do definido) */
-    box-sizing: border-box;
-    /* Define a fonte padrão do site inteiro */
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    box-sizing: border-box; /* tamanho do elemento inclui o espaçamento interno */
+    font-family: 'Lato', Verdana, sans-serif; /* fonte padrão do site */
 }
 
-body{
-    background: color #f5f5f5;;
-}
-#cabeca {
-background-color: #f3d191;
-    /* Ativa o flexbox no header */
-    display: flex;
-    /* Itens em linha (logo + menu lado a lado) */
-    flex-direction: row;
-    /* Centraliza os itens horizontalmente */
-    justify-content: space-between;
-    /* Centraliza os itens verticalmente */
-    align-items: center;
-    /* Espaço entre o logo e o menu */
-    gap: 100px;
-    /* Espaçamento interno: 10px em cima/baixo, 100px nas laterais */
-    padding: 10px 50px;
-    /* Posiciona o header em cima de tudo (sobrepõe o banner) */
-    position: absolute;
-    /* Cola no topo da página */
-    top: 0;
-    /* Cola na esquerda da página */
-    left: 0;
-    /* Ocupa toda a largura da tela */
-    width: 100%;
-    /* Garante que o header fique acima de outros elementos */
-    z-index: 10;
-    /* Efeito de desfoque no fundo atrás do header */
-    backdrop-filter: blur(5px);
+/* Cores salvas em variáveis — assim você muda uma cor aqui e muda no site inteiro */
+:root {
+    --dourado:       #c8860a;
+    --dourado-claro: #f3d191;
+    --marrom:        #1a0a02;
+    --fundo:         #faf6ef;
 }
 
-#logo {
-    /* Largura fixa da imagem do logo */
-    width: 180px;
-    /* Alinha o logo ao topo dentro do flex (não estica verticalmente) */
-    align-self: flex-start;
-    justify-content: flex-start;
+/* Estilo geral da página */
+body {
+    background-color: var(--fundo); /* usa a variável de cor de fundo */
+    color: #4a3020; /* cor padrão do texto */
 }
 
-/* ===========================
+/* ────────────────────────────
    MENU
-=========================== */
+──────────────────────────── */
 
-#menu {
-    /* Ativa flexbox no menu para deixar os links em linha */
-    display: flex;
-    /* Espaço entre cada link do menu */
-    gap: 20px;
-    /* Centraliza os links horizontalmente */
-    justify-content: center;
-    /* Permite quebrar linha se a tela for pequena */
-    flex-wrap: wrap;
+/* Barra do topo com logo e links */
+#header {
+    background-color: var(--dourado-claro);
+    display: flex;              /* coloca os filhos lado a lado */
+    justify-content: space-between; /* um filho na esquerda, outro na direita */
+    align-items: center;        /* alinha verticalmente no centro */
+    padding: 10px 50px;         /* espaço interno: 10px cima/baixo, 50px nas laterais */
+    position: absolute;         /* flutua por cima do conteúdo */
+    top: 0; left: 0;            /* cola no canto superior esquerdo */
+    width: 100%;                /* ocupa a largura toda da tela */
+    z-index: 10;                /* fica na frente de tudo */
 }
-menu a {
-    /* Cor escura do texto dos links */
+
+/* Tamanho da imagem do logo */
+#logo { width: 180px; }
+
+/* Caixa que envolve os links do menu */
+#menu { display: flex; gap: 20px; } /* flex = lado a lado, gap = espaço entre eles */
+
+/* Cada link do menu */
+#menu a {
     color: #31180a;
-    /* Remove o sublinhado padrão dos links */
-    text-decoration: none;
-    /* Tamanho da fonte dos itens do menu */
+    text-decoration: none;          /* remove o sublinhado */
     font-size: 20px;
-    /* Espaço interno ao redor do texto do link */
-    padding: 8px 14px;
-    /* Borda inferior invisível (reserva espaço pro hover) */
-    border-bottom: solid 3px transparent;
-    /* Transição suave de 0.3s para o efeito hover */
-    transition: 0.3s;
-    /* Arredonda os cantos do fundo do link */
-    border-radius: 8px;
+    padding: 8px 14px;              /* espaço interno do link */
+    border-radius: 8px;             /* cantos arredondados */
+    border-bottom: 3px solid transparent; /* borda invisível reservada pro hover */
+    transition: 0.3s;               /* animação suave ao passar o mouse */
 }
 
+/* Efeito ao passar o mouse no link */
 #menu a:hover {
-    /* Fundo branco ao passar o mouse */
-    background-color: rgb(197, 161, 82);
-    /* Texto preto no hover */
-    color: black;
-    /* Borda inferior escura aparece no hover (efeito de destaque) */
-    border-bottom: solid 5px #260d0d;
+    background-color: #c5a152;
+    border-bottom: 5px solid #260d0d; /* borda inferior aparece */
 }
 
-#banner {
-    /* Permite posicionar elementos filhos (texto, overlay) em cima da imagem */
-    position: relative;
-}
+/* ────────────────────────────
+   HERÓI (seção de destaque)
+──────────────────────────── */
 
-#banner img {
-    padding: px 50px;
-    /* Imagem ocupa toda a largura da tela */
-    width: 100%;
-    /* Altura fixa do banner */
-    height: 600px;
-}
-
-/* ===========================
-   BANNER TEXT
-=========================== */
-
-#btext {
-    /* Permite posicionar o texto em cima do banner */
-    position: absolute;
-    /* Começa a 50% do topo do banner */
-    top: 50%;
-    /* Distância da esquerda da tela */
-    left: 8%;
-    /* Sobe metade da própria altura para centralizar verticalmente */
-    transform: translateY(-50%);
-    /* Texto branco para contraste com o overlay escuro */
-    color: white;
-    /* Fica acima do overlay */
-    z-index: 2;
-}
-
-#btext h1 {
-    /* Título grande e impactante */
-    font-size: 45px;
-    /* Limita a largura do título para não ficar muito largo */
-    max-width: 600px;
-    /* Espaço abaixo do título antes do parágrafo */
-    margin-bottom: 20px;
+/* Seção grande que ocupa a tela inteira */
+.heroi {
     
+    min-height: 100vh;          /* altura mínima = altura da tela */
+    background-color: var(--marrom);
+    display: flex;
+    align-items: center;        /* centraliza o conteúdo verticalmente */
+    padding: 160px 8% 100px;    /* topo grande por causa do menu flutuante */
+    position: relative;         /* necessário para a faixa decorativa funcionar */
 }
 
-#btext p {
-    /* Subtítulo de tamanho médio */
-    font-size: 15px;
-    /* Espaço abaixo do parágrafo antes do botão */
-    margin-bottom: 25px;
-    max-width: 250px;
-    /* Sombra no texto para melhorar leitura sobre a imagem */
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+/* Linha fina dourada decorativa na lateral esquerda */
+.heroi-faixa {
+    position: absolute;         /* posiciona em relação ao herói */
+    left: 5%; top: 0;
+    width: 3px; height: 100%;
+    /* gradiente: começa transparente, vira dourado, volta transparente */
+    background: linear-gradient(to bottom, transparent, var(--dourado), transparent);
 }
 
-#btext button {
-    /* Fundo amarelo da marca no botão de chamada para ação */
-    background-color: #f3d191;
-    /* Texto escuro para contraste com o fundo amarelo */
-    color: #260d0d;
-    /* Espaçamento interno do botão */
-    padding: 15px 30px;
-    /* Fonte maior para o botão de destaque */
-    font-size: 20px;
-    /* Arredonda os cantos do botão */
-    border-radius: 10px;
-    /* Cursor de mãozinha ao passar o mouse (indica clicável) */
-    cursor: pointer;
-    /* Transição suave para o efeito hover */
-    transition: 0.3s;
+/* Bloco de texto dentro do herói */
+.heroi-texto { padding-left: 60px; } /* recuo pra não grudar na faixa */
+
+/* Texto pequeno acima do título */
+.heroi-rotulo {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;        /* espaço entre as letras */
+    text-transform: uppercase;  /* deixa tudo em maiúsculo */
+    color: var(--dourado);
+    margin-bottom: 20px;
 }
 
-#btext button:hover {
-    /* Aumenta levemente o botão ao passar o mouse */
-    transform: scale(1.05);
+/* Título principal */
+.heroi h1 {
+    font-family: 'Playfair Display', Georgia, serif; /* fonte serifada elegante */
+
+    font-size: 62px;
+    color: white;
+    line-height: 1.15;          /* espaço entre as linhas do título */
+    margin-bottom: 28px;
 }
+
+/* Parte em itálico dourado do título (o <em> no HTML) */
+.heroi h1 em { color: var(--dourado-claro);   
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic; }
+
+/* Frase menor abaixo do título */
+.heroi-subtitulo {
+    font-size: 17px;
+    color: #a08060;
+    line-height: 1.7;
+}
+
+/* ────────────────────────────
+   LINHA SEPARADORA
+──────────────────────────── */
+
+/* Faixa horizontal que separa o herói do restante */
+.linha-dourada {
+    height: 3px;
+    /* gradiente horizontal: escuro > dourado > escuro */
+    background: linear-gradient(to right, var(--marrom), var(--dourado), var(--marrom));
+}
+
+/* ────────────────────────────
+   NOSSA HISTÓRIA
+──────────────────────────── */
+
+/* Seção com duas colunas: título na esquerda, texto na direita */
+.secao-historia {
+    display: flex;
+    gap: 80px;                  /* espaço entre as duas colunas */
+    padding: 100px 8%;
+    background-color: var(--fundo);
+}
+
+/* Coluna da esquerda com o título */
+.historia-esquerda {
+    flex: 0 0 280px;            /* largura fixa de 280px, não encolhe */
+    position: sticky;           /* fica parado enquanto o texto ao lado rola */
+    top: 120px;                 /* distância do topo ao grudar */
+}
+
+/* Coluna da direita com os parágrafos */
+.historia-direita { flex: 1; } /* ocupa o espaço que sobrar */
+
+/* ────────────────────────────
+   VALORES
+──────────────────────────── */
+
+/* Seção escura com os três cartões */
+.secao-valores {
+    background-color: var(--marrom);
+    padding: 100px 8%;
+}
+
+/* Espaço abaixo do título antes dos cartões */
+.valores-cabecalho { margin-bottom: 60px; }
+
+/* Grade que organiza os cartões lado a lado */
+.grade-valores {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;            /* quebra linha em telas menores */
+}
+
+/* Cada cartão */
+.cartao {
+    flex: 1;                    /* todos crescem igualmente */
+    min-width: 200px;           /* largura mínima antes de quebrar linha */
+    border: 1px solid rgba(200,134,10,0.2); /* borda dourada bem discreta */
+    padding: 40px 32px;
+    transition: 0.3s;           /* animação suave no hover */
+}
+
+/* Cartão ao passar o mouse */
+.cartao:hover {
+    border-color: var(--dourado); /* borda fica mais visível */
+    transform: translateY(-5px);  /* sobe 5px */
+}
+
+/* Linha dourada curta no topo do cartão */
+.cartao-linha {
+    width: 36px; height: 3px;
+    background-color: var(--dourado);
+    margin-bottom: 24px;
+}
+
+/* Título do cartão */
+.cartao h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    color: var(--dourado-claro);
+    margin-bottom: 14px;
+}
+
+/* Texto do cartão */
+.cartao p { font-size: 15px; color: #9a7a5a; line-height: 1.7; }
+
+/* ────────────────────────────
+   ESTILOS COMPARTILHADOS
+   usados em mais de uma seção
+──────────────────────────── */
+
+/* Rótulo pequeno acima dos títulos */
+.rotulo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 16px;
+}
+
+/* Título de seção */
+.titulo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 32px;
+    color: var(--marrom);
+}
+
+.titulo-claro { color: white; }       /* versão clara do título para fundo escuro */
+.titulo span  { color: var(--dourado); } /* parte dourada dentro do título */
+
+/* Parágrafo de texto corrido */
+.texto { font-size: 16px; line-height: 1.85; margin-bottom: 20px; }
+
+/* ────────────────────────────
+   RODAPÉ
+──────────────────────────── */
+
+.rodape {
+    background-color: #0d0501;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Links das redes sociais e contato */
+.rodape-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 16px;
+}
+
+.rodape-links a {
+    color: var(--dourado);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+/* Link do rodapé ao passar o mouse */
+.rodape-links a:hover { color: var(--dourado-claro); }
+
+/* Texto de copyright */
+.rodape-texto { color: #5a4030; font-size: 13px; letter-spacing: 1px; }
