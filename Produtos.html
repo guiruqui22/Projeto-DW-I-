@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo - Brandão Som</title>
+   <link rel="stylesheet" href="./css/style3.css">
+
+</head>
+<body>
+
+<div id="cabecalho">
+    <img id="logo" src="./img/841fb6aa-9041-4ded-b450-ceabb5cccc2e (1).png" alt="Brandão's Som">
+
+    <div id="menu">
+        <a href="/index.html">Página Inicial</a>
+        <a href="/quemsomos.html">Quem somos</a>
+        <a href="/Produtos.html">Instrumentos</a>
+    </div>
+</div>
+
+    <h2 class="titulo-secao">Nossos Produtos</h2>
+
+    <div class="container-produtos">
+        
+        <div class="card">
+            <div class="container-imagem">
+                <img src="https://thf.bing.com/th?id=OPHS.i%2b7FHaoh7P8BRg474C474&w=248&h=248&o=5&pid=21.1" alt="Guitarra">
+            </div>
+            <h3>Guitarra Stratocaster Tagima</h3>
+            <p class="preco">R$ 899,90</p>
+            <p class="parcela">10x de R$ 89,99 sem juros</p>
+            <button class="botao-comprar">Comprar</button>
+        </div>
+
+        <div class="card">
+            <div class="container-imagem">
+                <img src="./img/violaoloja1.webp" alt="Violão">
+            </div>
+            <h3>Violão Acústico Nylon Giannini</h3>
+            <p class="preco">R$ 450,00</p>
+            <p class="parcela">5x de R$ 90,00 sem juros</p>
+            <button class="botao-comprar">Comprar</button>
+        </div>
+
+        <div class="card">
+            <div class="container-imagem">
+                <img src="./img/pandeiroloja.webp"Encordoamento">
+            </div>
+            <h3>Pandeiro</h3>
+            <p class="preco">R$ 52,90</p>
+            <p class="parcela">1x de R$ 52,90 sem juros</p>
+            <button class="botao-comprar">Comprar</button>
+        </div>
+
+        <div class="card">
+            <div class="container-imagem">
+                <img src="./img/tecladoloja.webp" alt="Teclado">
+            </div>
+            <h3>Teclado Arranjador Yamaha</h3>
+            <p class="preco">R$ 1.599,00</p>
+            <p class="parcela">12x de R$ 133,25 sem juros</p>
+            <button class="botao-comprar">Comprar</button>
+        </div>
+
+        <div class="card">
+            <div class="container-imagem">
+              <img src="./img/microfoneloja.webp" alt="Teclado">
+            </div>  
+        <h3>Microfone Dinâmico com Fio</h3>
+        <p class="preco">R$ 69,90</p>
+        <p class="parcela">2x de R$ 34,95 sem juros</p>
+        <button class="botao-comprar">Comprar</button>
+    </div>
+
+    <div class="card">
+        <div class="container-imagem">
+            <img src="./img/baixoloja.webp" alt="Baixo">
+        </div>
+        <h3>Contrabaixo 4 Cordas Tagima</h3>
+        <p class="preco">R$ 1.150,00</p>
+        <p class="parcela">10x de R$ 115,00 sem juros</p>
+        <button class="botao-comprar">Comprar</button>
+    </div>
+        
+    <div class="card produto-extra">
+        <div class="container-imagem">
+           <img src="./img/baterialoja.jpg" alt="Baixo">
+        </div>
+        <h3>Bateria Acústica Pearl</h3>
+        <p class="preco">R$ 3.899,90</p>
+        <p class="parcela">12x de R$ 324,99 sem juros</p>
+        <button class="botao-comprar">Comprar</button>
+    </div>
+
+    <div class="card produto-extra">
+        <div class="container-imagem">
+            <img src="./img/interfaceloja.webp" alt="Baixo">
+        </div>
+        <h3>Interface de Áudio Focusrite</h3>
+        <p class="preco">R$ 1.250,00</p>
+        <p class="parcela">10x de R$ 125,00 sem juros</p>
+        <button class="botao-comprar">Comprar</button>
+    </div>
+
+    <div class="card produto-extra">
+        <div class="container-imagem">
+          <img src="./img/amplificadorloja.webp" alt="Baixo">
+        </div>
+        <h3>Amplificador Cubo Borne 30W</h3>
+        <p class="preco">R$ 420,00</p>
+        <p class="parcela">4x de R$ 105,00 sem juros</p>
+        <button class="botao-comprar">Comprar</button>
+    </div>
+
+    <div class="card produto-extra">
+        <div class="container-imagem">
+            <<img src="./img/trompeteloja.webp" alt="Baixo">
+        </div>
+        <h3>Trompete 10"</h3>
+        <p class="preco">R$ 189,90</p>
+        <p class="parcela">3x de R$ 63,30 sem juros</p>
+        <button class="botao-comprar">Comprar</button>
+    </div>
+
+    </div>
+
+    <div class="bloco-botao">
+        <button id="botao-ver" onclick="alternarProdutos()">Ver mais instrumentos</button>
+    </div>
+
+    <script>
+        function alternarProdutos() {
+            var extras = document.getElementsByClassName("produto-extra");
+            var botao = document.getElementById("botao-ver");
+            
+            if (extras[0].style.display === "none" || extras[0].style.display === "") {
+                for (var i = 0; i < extras.length; i++) {
+                    extras[i].style.display = "inline-block";
+                }
+                botao.innerHTML = "Ver menos produtos";
+            } else {
+                for (var i = 0; i < extras.length; i++) {
+                    extras[i].style.display = "none";
+                }
+                botao.innerHTML = "Ver mais instrumentos";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+/* Configurações gerais da página */
+body {
+    background-color: #ededed; /* Fundo do site ligeiramente escurecido para dar contraste */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+#cabecalho{
+    width: 100%;
+    height: 90px;
+    background-color: #f3d191;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+
+    box-sizing: border-box;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+#logo{
+    height: 55px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+/* MENU */
+#menu{
+    display: flex;
+    gap: 30px;
+}
+
+/* LINKS */
+#menu a{
+    color:  #31180a; /* tira o azul */
+    text-decoration: none; /* tira o sublinhado */
+    font-size: 18px;
+    font-family:  'Poppins', sans-serif;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+#menu a:hover{
+    color: orange;
+}
+/* Elemento obrigatório para limpar o float e não quebrar a página */
+.limpar-float {
+    clear: both;
+}
+
+/* Título do catálogo */
+.titulo-secao {
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+/* Container que segura os produtos no centro */
+.container-produtos {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Estilo do Card de Produto (Começa um pouco cinza claro) */
+.card {
+    background-color: #f9f9f9; /* Tom cinza bem claro para diferenciar do hover */
+    border: 1px solid #dbdbdb;
+    width: 220px;
+    margin: 12px;
+    padding: 15px;
+    display: inline-block;
+    vertical-align: top; /* Mantém os topos perfeitamente alinhados */
+    text-align: center;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.02);
+    
+    /* Faz o efeito de zoom e a cor mudarem de forma suave */
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; 
+}
+
+/* Efeito ao passar o mouse no Card Inteiro (Dá zoom em tudo e fica branco) */
+.card:hover {
+    background-color: #ffffff; /* Fica inteiramente branco */
+    transform: scale(1.05); /* O quadrado branco inteiro cresce 5% */
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15); /* Adiciona uma sombra de destaque */
+}
+
+/* Container para a foto */
+.container-imagem {
+    width: 100%;
+    height: 150px;
+    position: relative;
+    background-color: transparent;
+}
+
+/* Imagens dos produtos */
+.container-imagem img {
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain; 
+}
+
+/* Esconde os 4 últimos produtos logo de início */
+.produto-extra {
+    display: none;
+}
+
+/* Título do instrumento com altura fixa para não desalinharem */
+.card h3 {
+    font-size: 14px;
+    color: #555;
+    height: 40px; 
+    margin-top: 15px;
+    margin-bottom: 10px;
+    overflow: hidden; 
+}
+
+/* Preço em destaque */
+.card .preco {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111;
+    margin: 10px 0 5px 0;
+}
+
+/* Parcelamento */
+.card .parcela {
+    font-size: 12px;
+    color: #888;
+    margin: 0 0 15px 0;
+}
+
+/* Botão comprar de cada card */
+.botao-comprar {
+    background-color: #f7b718;
+    color: #000;
+    border: none;
+    padding: 8px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.botao-comprar:hover {
+    background-color: #dca310;
+}
+
+/* Área do botão inferior */
+.bloco-botao {
+    margin: 40px 0;
+}
+
+/* Botão Ver Mais / Ver Menos */
+#botao-ver {
+    background-color: #ffffff;
+    color: #333;
+    border: 2px solid #333;
+    padding: 10px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#botao-ver:hover {
+    background-color: #333;
+    color: #ffffff;
+}
+
+
+
+.rodape {
+    background-color: #0d0501;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.rodape-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 16px;
+}
+
+.rodape-links a {
+    color: #c8860a;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.rodape-links a:hover {
+    color: #f3d191;
+}
+
+.rodape-texto {
+    color: #5a4030;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
