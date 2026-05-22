@@ -235,7 +235,7 @@ body {
     font-size: 45px;
     /* Cor escura do título */
     color: #260d0d;
-    /* Espaço abaixo do título antes dos cards */
+    /* Espaço abaixo do título ccantes dos cards */
     margin-bottom: 40px;
 }
 
@@ -245,7 +245,7 @@ body {
     /* Centraliza os cards horizontalmente */
     justify-content: center;
     /* Espaço entre os cards */
-    gap: 25px;
+    gap: 20px;
     /* Permite quebrar linha se não couber na tela */
     flex-wrap: wrap;
 }
@@ -254,9 +254,9 @@ body {
     /* Necessário para posicionar o overlay e o texto sobre a imagem */
     position: relative;
     /* Largura fixa dos cards de categoria */
-    width: 200px;
+    width: 150px;
     /* Altura fixa dos cards de categoria */
-    height: 200px;
+    height: 150px;
     /* Arredonda os cantos do card */
     border-radius: 20px;
     /* Esconde o que ultrapassar o tamanho do card (imagem não vaza) */
@@ -318,7 +318,7 @@ body {
     /* Texto branco para contraste com o overlay */
     color: white;
     /* Tamanho da fonte do nome da categoria */
-    font-size: 22px;
+    font-size: 20px;
     /* Sombra para melhorar leitura do texto sobre a imagem */
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
     /* Fica acima do overlay */
@@ -333,7 +333,7 @@ body {
     /* Fundo amarelo mais claro para diferenciar da seção anterior */
     background-color: #ffefb5;
     /* Espaçamento interno generoso */
-    padding: 70px 50px;
+    padding: 80px 60px;
     /* Centraliza o título e o grid */
     text-align: center;
 }
@@ -341,7 +341,7 @@ body {
 #features h2 {
     font-family: 'Playfair Display', Georgia, serif;
     /* Título grande da seção de diferenciais */
-    font-size: 45px;
+    font-size: 40px;
     /* Cor escura do título */
     color: #260d0d;
     /* Espaço abaixo do título antes dos cards */
@@ -427,7 +427,7 @@ body {
     /* Texto branco sobre o overlay escuro */
     color: white;
     /* Fonte ligeiramente menor que nos cards de categoria */
-    font-size: 20px;
+    font-size: 18px;
     /* Sombra para melhorar leitura */
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
     /* Fica acima do overlay */
