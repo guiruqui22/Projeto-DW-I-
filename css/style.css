@@ -21,7 +21,7 @@
 
 body {
     /* Cor de fundo cinza claro para a página toda */
-    background-color: #f5f5f5;
+    background-color: #faf0e0;
     font-family: 'Lato', Verdana, sans-serif;
 }
 
@@ -30,8 +30,8 @@ body {
 =========================== */
 
 #header {
-    /* Fundo amarelo da marca no cabeçalho */
-    background-color: #f3d191;
+    /* Fundo bege da marca no cabeçalho */
+    background-color: #faf0e0;
     /* Ativa o flexbox no header */
     display: flex;
     /* Itens em linha (logo + menu lado a lado) */
@@ -77,6 +77,7 @@ body {
 #menu {
     /* Ativa flexbox no menu para deixar os links em linha */
     display: flex;
+    font-family: 'Lato', Verdana, sans-serif;
     /* Espaço entre cada link do menu */
     gap: 20px;
     /* Centraliza os links horizontalmente */
@@ -196,7 +197,7 @@ body {
 
 #banner-text button {
     /* Fundo amarelo da marca no botão de chamada para ação */
-    background-color: #f3d191;
+    background-color: #faf0e0;
     /* Texto escuro para contraste com o fundo amarelo */
     color: #260d0d;
     /* Espaçamento interno do botão */
@@ -222,7 +223,7 @@ body {
 
 #categories {
     /* Fundo bege/dourado claro para diferenciar a seção */
-    background-color: #eedfaa;
+    background-color: #faf0e0;
     /* Espaçamento interno generoso em cima/baixo e nas laterais */
     padding: 70px 50px;
     /* Centraliza o título e o grid */
@@ -331,7 +332,7 @@ body {
 
 #features {
     /* Fundo amarelo mais claro para diferenciar da seção anterior */
-    background-color: #ffefb5;
+    background-color: #1a0a02;
     /* Espaçamento interno generoso */
     padding: 80px 60px;
     /* Centraliza o título e o grid */

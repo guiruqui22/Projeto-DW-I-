@@ -9,7 +9,7 @@
 /* Cores salvas em variáveis — assim você muda uma cor aqui e muda no site inteiro */
 :root {
     --dourado:       #c8860a;
-    --dourado-claro: #f3d191;
+    --dourado-claro: #faf0e0;;
     --marrom:        #1a0a02;
     --fundo:         #faf6ef;
 }

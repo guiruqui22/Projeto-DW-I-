@@ -1,6 +1,7 @@
 /* Configurações gerais da página */
 body {
-    background-color: #ededed; /* Fundo do site ligeiramente escurecido para dar contraste */
+    background-color: #1a0a02;;
+; /* Fundo do site ligeira#faf6efmente escurecido para dar contraste */
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
@@ -10,7 +11,7 @@ body {
 #cabecalho{
     width: 100%;
     height: 90px;
-    background-color: #f3d191;
+    background-color: #faf0e0;;
 
     display: flex;
     justify-content: space-between;
@@ -61,7 +62,7 @@ body {
 
 /* Título do catálogo */
 .titulo-secao {
-    color: #333;
+    color: white;
     margin-top: 30px;
     margin-bottom: 30px;
 }
