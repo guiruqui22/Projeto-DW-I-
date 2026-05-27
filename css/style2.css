@@ -66,33 +66,25 @@ body {
 
 /* Seção grande que ocupa a tela inteira */
 .heroi {
-    
-    min-height: 100vh;          /* altura mínima = altura da tela */
+    height: 100vh;          /* altura mínima = altura da tela */
     background-color: var(--marrom);
     display: flex;
     align-items: center;        /* centraliza o conteúdo verticalmente */
-    padding: 160px 8% 100px;    /* topo grande por causa do menu flutuante */
-    position: relative;         /* necessário para a faixa decorativa funcionar */
-}
-
-/* Linha fina dourada decorativa na lateral esquerda */
-.heroi-faixa {
-    position: absolute;         /* posiciona em relação ao herói */
-    left: 5%; top: 0;
-    width: 3px; height: 100%;
-    /* gradiente: começa transparente, vira dourado, volta transparente */
-    background: linear-gradient(to bottom, transparent, var(--dourado), transparent);
+    justify-content: space-between; /* distribui o texto e a imagem pelas pontas */
+    padding: 160px 5% 100px;    /* topo grande por causa do menu flutuante */
+    
 }
 
 /* Bloco de texto dentro do herói */
-.heroi-texto { padding-left: 60px; } /* recuo pra não grudar na faixa */
+.heroi-texto { 
+    padding-left: 60px; 
+} 
 
-/* Texto pequeno acima do título */
+/* exto pequeno acima do título */
 .heroi-rotulo {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 12px;/*tamanho da fonte*/
+    font-weight: 700; /*espessura da letra*/
     letter-spacing: 4px;        /* espaço entre as letras */
-    text-transform: uppercase;  /* deixa tudo em maiúsculo */
     color: var(--dourado);
     margin-bottom: 20px;
 }
@@ -100,7 +92,6 @@ body {
 /* Título principal */
 .heroi h1 {
     font-family: 'Playfair Display', Georgia, serif; /* fonte serifada elegante */
-
     font-size: 62px;
     color: white;
     line-height: 1.15;          /* espaço entre as linhas do título */
@@ -117,6 +108,25 @@ body {
     font-size: 17px;
     color: #a08060;
     line-height: 1.7;
+    max-width: 500px;
+}
+
+/* Estilos da imagem do herói */
+.heroi-imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 40px;
+}
+
+.heroi-imagem img {
+    max-width: 100%;
+    max-height: 50vh;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    border: none; /* Sem bordas na imagem */
 }
 
 /* ────────────────────────────
@@ -176,16 +186,13 @@ body {
 .cartao {
     flex: 1;                    /* todos crescem igualmente */
     min-width: 200px;           /* largura mínima antes de quebrar linha */
-    border: 1px solid rgba(200,134,10,0.2); /* borda dourada bem discreta */
+    border: 1px solid rgba(200,134,10,0.2); /* borda dourada discreta fixa */
     padding: 40px 32px;
-    transition: 0.3s;           /* animação suave no hover */
 }
 
-/* Cartão ao passar o mouse */
-.cartao:hover {
-    border-color: var(--dourado); /* borda fica mais visível */
-    transform: translateY(-5px);  /* sobe 5px */
-}
+/* Removido completamente o seletor .cartao:hover antigo. 
+   Agora os cartões não sofrem nenhuma alteração visual ou de movimento ao passar o mouse.
+*/
 
 /* Linha dourada curta no topo do cartão */
 .cartao-linha {
