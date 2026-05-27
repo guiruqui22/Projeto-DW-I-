@@ -77,16 +77,16 @@ body {
 
 /* Bloco de texto dentro do herói */
 .heroi-texto { 
-    padding-left: 60px; 
+    padding-left: 60px; /*isso afasta o texto 60px da margem da esquerda*/
 } 
 
 /* exto pequeno acima do título */
 .heroi-rotulo {
     font-size: 12px;/*tamanho da fonte*/
     font-weight: 700; /*espessura da letra*/
-    letter-spacing: 4px;        /* espaço entre as letras */
+    letter-spacing: 4px;        /* espaço entre as letras*/
     color: var(--dourado);
-    margin-bottom: 20px;
+    margin-bottom: 20px; /*cria espaço entre ele e o elemento de baixo*/
 }
 
 /* Título principal */
@@ -95,7 +95,7 @@ body {
     font-size: 62px;
     color: white;
     line-height: 1.15;          /* espaço entre as linhas do título */
-    margin-bottom: 28px;
+    margin-bottom: 28px; /*espaço entre ele e o elemento de baixo*/
 }
 
 /* Parte em itálico dourado do título (o <em> no HTML) */
