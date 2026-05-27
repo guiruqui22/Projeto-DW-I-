@@ -15,28 +15,15 @@
 
 <body> <!-- Tudo dentro do body aparece na página -->
 
-    <!-- CABEÇALHO -->
-    <div id="cabecalho">
-
-        <!-- Logo do site -->
-        <img id="logo"
-        src="./img/841fb6aa-9041-4ded-b450-ceabb5cccc2e (1).png"
-        alt="Brandão's Som">
-
-        <!-- Menu de navegação -->
+    <div id="header">
+        <img id="logo" src="./img/841fb6aa-9041-4ded-b450-ceabb5cccc2e (1).png" alt="Brandão Som">
         <div id="menu">
-
-            <!-- Link para página inicial -->
             <a href="/index.html">Página Inicial</a>
-
-            <!-- Link para página quem somos -->
             <a href="/quemsomos.html">Quem somos</a>
-
-            <!-- Link para página de produtos -->
             <a href="/Produtos.html">Instrumentos</a>
-
         </div>
     </div>
+
 
     <!-- Título da seção -->
     <h2 class="titulo-secao">Nossos Produtos</h2>
@@ -111,6 +98,7 @@
 
         </div>
 
+        <br>
         <!-- QUARTO CARD -->
         <div class="card">
 
@@ -171,6 +159,7 @@
 
         </div>
 
+        <br> 
         <!-- PRODUTOS EXTRAS -->
         <!-- Eles começam escondidos pelo CSS -->
 
@@ -231,118 +220,11 @@
 
         </div>
 
-        <div class="card produto-extra">
-
-            <div class="container-imagem">
-
-                <!-- Corrigido o erro do <<img -->
-                <img src="./img/trompeteloja.webp"
-                alt="Trompete">
-
-            </div>
-
-            <h3>Trompete 10"</h3>
-
-            <p class="preco">R$ 189,90</p>
-
-            <p class="parcela">3x de R$ 63,30 sem juros</p>
-
-            <button class="botao-comprar">Comprar</button>
-
-        </div>
+        
 
     </div>
 
-    <!-- Bloco que segura o botão -->
-    <div class="bloco-botao">
-
-        <!-- 
-        onclick:
-        quando clicar no botão,
-        executa a função alternarProdutos()
-        -->
-        <button id="botao-ver"
-        onclick="alternarProdutos()">
-
-            Ver mais instrumentos
-
-        </button>
-
-    </div>
-
-    <!-- INÍCIO DO JAVASCRIPT -->
-    <script>
-
-        /*
-        Função responsável por:
-        mostrar e esconder os produtos extras
-        */
-        function alternarProdutos() {
-
-            /*
-            Pega todos os elementos
-            que possuem a classe produto-extra
-            */
-            var extras =
-            document.getElementsByClassName("produto-extra");
-
-            /*
-            Pega o botão pelo ID
-            */
-            var botao =
-            document.getElementById("botao-ver");
-
-            /*
-            SE o primeiro produto estiver escondido
-            OU sem display definido
-            */
-            if (
-                extras[0].style.display === "none"
-                ||
-                extras[0].style.display === ""
-            ) {
-
-                /*
-                FOR = repetição
-
-                Vai passar por todos os produtos extras
-                */
-                for (var i = 0; i < extras.length; i++) {
-
-                    /*
-                    Mostra os produtos
-                    inline-block:
-                    deixa eles lado a lado
-                    */
-                    extras[i].style.display = "inline-block";
-                }
-
-                /*
-                Troca o texto do botão
-                */
-                botao.innerHTML = "Ver menos produtos";
-
-            } else {
-
-                /*
-                Passa por todos os produtos novamente
-                */
-                for (var i = 0; i < extras.length; i++) {
-
-                    /*
-                    Esconde os produtos
-                    */
-                    extras[i].style.display = "none";
-                }
-
-                /*
-                Troca o texto do botão
-                */
-                botao.innerHTML = "Ver mais instrumentos";
-            }
-        }
-
-    </script>
+    
     <footer class="rodape">
     <div class="rodape-links">
         <a href="https://www.instagram.com/" target="_blank">Instagram</a>

@@ -1,69 +1,117 @@
 /* Configurações gerais da página */
-body {
-    background-color: #1a0a02;;
-; /* Fundo do site ligeira#faf6efmente escurecido para dar contraste */
-    font-family: Arial, sans-serif;
+* {
+    border: 0;
+    /* Zera a margem externa de todos os elementos */
     margin: 0;
+    /* Zera o espaçamento interno de todos os elementos */
     padding: 0;
-    text-align: center;
-}
-
-#cabecalho{
-    width: 100%;
-    height: 90px;
-    background-color: #faf0e0;
-    
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 0 50px;
-
+    /* Faz o tamanho total incluir padding e border (não crescer além do definido) */
     box-sizing: border-box;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    /* Define a fonte padrão do site inteiro */
+    font-family: 'Lato', Verdana, sans-serif;
 }
 
-/* LOGO */
-#logo{
-    height: 55px;
-    width: auto;
-    max-width: 180px;
-    object-fit: contain;
-    display: block;
+/* ===========================
+   BODY
+=========================== */
+
+body {
+    /* Cor de fundo cinza claro para a página toda */
+    background-color: #1a0a02;
+    font-family: 'Lato', Verdana, sans-serif;
 }
 
-/* MENU */
-#menu{
+/* ===========================
+   HEADER
+=========================== */
+
+#header {
+    /* Fundo bege da marca no cabeçalho */
+    background-color: #faf0e0;
+    /* Ativa o flexbox no header */
     display: flex;
-    gap: 30px;
+    /* Itens em linha (logo + menu lado a lado) */
+    flex-direction: row;
+    /* Centraliza os itens horizontalmente */
+    justify-content: space-between;
+    /* Centraliza os itens verticalmente */
+    align-items: center;
+    /* Espaço entre o logo e o menu */
+    gap: 100px;
+    /* Espaçamento interno: 10px em cima/baixo, 100px nas laterais */
+    padding: 10px 50px;
+    /* Posiciona o header em cima de tudo (sobrepõe o banner) */
+    position: absolute;
+    /* Cola no topo da página */
+    top: 0;
+    /* Cola na esquerda da página */
+    left: 0;
+    /* Ocupa toda a largura da tela */
+    width: 100%;
+    /* Garante que o header fique acima de outros elementos */
+    z-index: 10;
+    /* Efeito de desfoque no fundo atrás do header */
+    backdrop-filter: blur(5px);
 }
 
-/* LINKS */
-#menu a{
-    color:  #31180a; /* tira o azul */
-    text-decoration: none; /* tira o sublinhado */
-    font-size: 18px;
-    font-family:  'Poppins', sans-serif;
-    font-weight: bold;
+/* ===========================
+   LOGO
+=========================== */
+
+#logo {
+    /* Largura fixa da imagem do logo */
+    width: 180px;
+    /* Alinha o logo ao topo dentro do flex (não estica verticalmente) */
+    align-self: flex-start;
+    justify-content: flex-start;
+}
+
+/* ===========================
+   MENU
+=========================== */
+
+#menu {
+    /* Ativa flexbox no menu para deixar os links em linha */
+    display: flex;
+    font-family: 'Lato', Verdana, sans-serif;
+    /* Espaço entre cada link do menu */
+    gap: 20px;
+    /* Centraliza os links horizontalmente */
+    justify-content: center;
+    /* Permite quebrar linha se a tela for pequena */
+    flex-wrap: wrap;
+}
+
+#menu a {
+    /* Cor escura do texto dos links */
+    color: #31180a;
+    /* Remove o sublinhado padrão dos links */
+    text-decoration: none;
+    /* Tamanho da fonte dos itens do menu */
+    font-size: 20px;
+    /* Espaço interno ao redor do texto do link */
+    padding: 8px 14px;
+    /* Borda inferior invisível (reserva espaço pro hover) */
+    border-bottom: solid 3px transparent;
+    /* Transição suave de 0.3s para o efeito hover */
     transition: 0.3s;
+    /* Arredonda os cantos do fundo do link */
+    border-radius: 8px;
 }
 
-/* EFEITO AO PASSAR O MOUSE */
-#menu a:hover{
-    color: orange;
+#menu a:hover {
+    /* Fundo branco ao passar o mouse */
+    background-color: rgb(197, 161, 82);
+    /* Texto preto no hover */
+    color: black;
+    /* Borda inferior escura aparece no hover (efeito de destaque) */
+    border-bottom: solid 5px #260d0d;
 }
-/* Elemento obrigatório para limpar o float e não quebrar a página */
-.limpar-float {
-    clear: both;
-}
+
 
 /* Título do catálogo */
 .titulo-secao {
-    color: white;
+    color: rgb(155, 20, 20);
     margin-top: 30px;
     margin-bottom: 30px;
 }
@@ -83,6 +131,7 @@ body {
     width: 220px;
     margin: 12px;
     padding: 15px;
+    border-radius: 15px;
     display: inline-block;
     vertical-align: top; /* Mantém os topos perfeitamente alinhados */
     text-align: center;
@@ -115,9 +164,6 @@ body {
 }
 
 /* Esconde os 4 últimos produtos logo de início */
-.produto-extra {
-    display: none;
-}
 
 /* Título do instrumento com altura fixa para não desalinharem */
 .card h3 {
