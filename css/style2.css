@@ -142,12 +142,12 @@ body {
 }
 
 /* ────────────────────────────
-   SEÇÃO DE CONTATO COMPACTA (Baseada no seu desenho)
+   SEÇÃO DE CONTATO COMPACTA 
 ──────────────────────────── */
 
 /* Estilo da seção inteira de contato */
-.secao-contato-compacta {
-    padding: 60px 8% 80px;                  /* Espaçamentos para dar respiro, sem estender a página demais */
+.secao-contato {
+    padding: 60px 5% 60px;                  /* Espaçamentos para dar respiro, sem estender a página demais */
     background-color: var(--marrom);         /* Mantém o mesmo fundo claro da história (página contínua) */
 }
 
@@ -161,7 +161,7 @@ body {
 }
 
 /* Lado Esquerdo: Bloco das caixinhas */
-.coluna-esquerda-desenho {
+.coluna-esquerda {
     flex: 1;                                /* Ocupa metade do espaço disponível (50%) */
     display: flex;                          /* Ativa flexbox interno */
     flex-direction: column;                 /* Alinha os itens um embaixo do outro (Rótulo, Título, Caixa 1, Caixa 2) */
