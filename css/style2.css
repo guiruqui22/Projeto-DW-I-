@@ -4,7 +4,7 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /*para n adicionar o margin e padding depois e ja ser incluso*/
     font-family: 'Lato', Verdana, sans-serif;
 }
 
@@ -32,7 +32,6 @@ body {
     position: absolute;
     top: 0; left: 0;
     width: 100%;
-    z-index: 10;
 }
 
 #logo { 
@@ -42,15 +41,17 @@ body {
 #menu { 
     display: flex; 
     gap: 20px; 
+    font-family: 'Lato', Verdana, sans-serif;
+    
 }
 
 #menu a {
     color: #31180a;
-    text-decoration: none;
+    text-decoration: none; /*remove o sublinhado do link*/
     font-size: 20px;
-    padding: 8px 14px;
+    padding: 8px 14px; 
     border-radius: 8px;
-    transition: 0.3s;
+    transition: 0.3s; /*transição do hover, quanto tempo ele levanta*/
 }
 
 #menu a:hover {
@@ -66,8 +67,7 @@ body {
     background-color: var(--marrom);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 160px 5% 100px;
+    padding: 160px 5% 100px; /*topo laterais baixo*/
 }
 
 .heroi-texto { 
@@ -76,23 +76,24 @@ body {
 
 .heroi-rotulo {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 700; /*espessura da fonte*/
     letter-spacing: 4px;
     color: var(--dourado);
     margin-bottom: 20px;
 }
 
 .heroi h1 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: serif;
     font-size: 62px;
     color: white;
-    line-height: 1.15;
+    line-height: 1.15; /*espaço entre as linhas*/
     margin-bottom: 28px;
 }
 
 .heroi h1 em { 
     color: var(--dourado-claro);
     font-style: italic;
+    font-family: Serif;
 }
 
 .heroi-subtitulo {
