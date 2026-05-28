@@ -99,7 +99,7 @@ body {
 .heroi-subtitulo {
     font-size: 17px;
     color: #a08060; 
-    line-height: 1.7;
+    line-height: 1.7; /*distancia entre as linhas*/
     width: 400px;
 }
 
@@ -109,25 +109,23 @@ body {
 .secao-text-historia {
     display: flex;
     gap: 80px;
-    padding: 100px 8%;
+    padding: 100px 8%; /*vertical e horizontal*/
     background-color: var(--fundo);
 }
 
 .historia-esquerda {
-    flex: 0 0 280px;
-    position: sticky;
-    top: 120px;
+    top: 120px; /*distancia do topo*/
 }
 
 .historia-direita { 
-    flex: 1; 
+    flex: 1; /*crescer e ocupa o espaço disponivel*/
 }
 
 .rotulo {
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    text-transform: uppercase;
+    font-weight: 700; /*espssura da fontw */
+    letter-spacing: 4px; /*espaço entre as letras*/
+    text-transform: uppercase; /*deixa tudo maiusculo*/
     color: var(--dourado);
     margin-bottom: 12px;
 }
@@ -136,7 +134,7 @@ body {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 40px;
     color: var(--marrom);
-    margin-bottom: 32px;
+    margin-bottom: 32px; 
 }
 
 .titulo span { 
@@ -174,6 +172,7 @@ body {
     font-size: 32px; 
     color: #fff; 
     margin-bottom: 25px; 
+    padding-left: 60px;
 }
 
 .caixa-info-pequena { 
