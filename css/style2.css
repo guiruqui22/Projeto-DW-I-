@@ -1,286 +1,127 @@
-/* O asterisco (*) seleciona absolutamente TODOS os elementos da página */
+/* ────────────────────────────
+   CONFIGURAÇÕES GERAIS E CORES
+──────────────────────────── */
 * {
-    margin: 0;                     /* Remove qualquer margem padrão que o navegador coloque */
-    padding: 0;                    /* Remove qualquer espaçamento interno padrão */
-    box-sizing: border-box;        /* Garante que bordas e paddings não aumentem o tamanho total fixado pro elemento */
-    font-family: 'Lato', Verdana, sans-serif; /* Define a fonte padrão para o site inteiro */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lato', Verdana, sans-serif;
 }
 
-/* Área para criar variáveis de CSS. Facilita se quiser mudar as cores do site no futuro */
 :root {
-    --dourado:       #c8860a;      /* Guarda a cor dourada principal */
-    --dourado-claro: #faf0e0;      /* Guarda a cor bege/creme bem clara */
-    --marrom:        #1a0a02;      /* Guarda o marrom quase preto de fundo */
-    --fundo:         #faf6ef;      /* Guarda o fundo off-white/areia da página */
+    --dourado:       #c8860a;
+    --dourado-claro: #faf0e0;
+    --marrom:        #1a0a02;
+    --fundo:         #faf6ef;
 }
 
-/* Aplica estilos gerais para o corpo da página */
 body {
-    background-color: var(--fundo); /* Aplica a cor de fundo guardada na variável */
-    color: #4a3020;                 /* Define a cor padrão para as letras do site */
+    background-color: var(--fundo);
+    color: #4a3020;
 }
 
 /* ────────────────────────────
-   MENU 
+   MENU DO TOPO (HEADER)
 ──────────────────────────── */
-
-/* Barra do topo */
 #header {
-    background-color: var(--dourado-claro); /* Fundo creme do menu */
-    display: flex;                          /* Liga o modo Flexbox: coloca os filhos lado a lado */
-    justify-content: space-between;         /* Joga a logo para a extrema esquerda e os links para a extrema direita */
-    align-items: center;                    /* Alinha o texto do menu e a logo verticalmente no centro */
-    padding: 10px 50px;                     /* 10px de espaço interno em cima/baixo, 50px nas laterais */
-    position: absolute;                     /* Faz o menu flutuar por cima da página */
-    top: 0; left: 0;                        /* Cola o menu no topo esquerdo da tela */
-    width: 100%;                            /* Faz a barra ocupar 100% da largura da tela */
-    z-index: 10;                            /* Garante que o menu vai ficar na frente de qualquer imagem ou texto */
+    background-color: var(--dourado-claro);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 10;
 }
 
-/* Tamanho do Logotipo */
 #logo { 
-    width: 180px;                           /* Força a imagem a ter no máximo 180 pixels de largura */
+    width: 180px; 
 }
 
-/* Caixa que segura os 3 links */
 #menu { 
-    display: flex;                          /* Coloca os links um ao lado do outro */
-    gap: 20px;                              /* Cria um espaçamento de 20px entre cada link */
+    display: flex; 
+    gap: 20px; 
 }
 
-/* Configuração de cada link do menu individually */
 #menu a {
-    color: #31180a;                         /* Cor marrom escura no texto */
-    text-decoration: none;                  /* Tira aquele sublinhado padrão que todo link tem */
-    font-size: 20px;                        /* Tamanho da letra */
-    padding: 8px 14px;                      /* Espaço interno para deixar a área de clique maior */
-    border-radius: 8px;                     /* Arredonda os cantos (efeito invisível até passar o mouse) */
-    border-bottom: 3px solid transparent;   /* Cria uma borda invisível embaixo para o efeito do hover não mexer na altura */
-    transition: 0.3s;                       /* Deixa qualquer transição (como a cor mudando) suave, durando 0.3 segundos */
+    color: #31180a;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
-/* Efeito quando o mouse passa por cima do link do menu */
 #menu a:hover {
-    background-color: #c5a152;              /* Adiciona um fundo dourado fosco atrás do link */
-    border-bottom: 5px solid #260d0d;       /* Torna a borda inferior visível e marrom escura */
+    background-color: #c5a152;
+    color: #fff;
 }
 
 /* ────────────────────────────
-   HERÓI (Seção de Destaque)
+   SEÇÃO HERO (DESTAQUE)
 ──────────────────────────── */
-
-/* Caixa gigante que ocupa a tela toda no início */
 .heroi {
-    height: 100vh;                          /* 100vh = Altura igual a 100% da tela do usuário */
-    background-color: var(--marrom);        /* Fundo escuro */
-    display: flex;                          /* Ativa flexbox */
-    align-items: center;                    /* Centraliza o bloco de texto verticalmente */
-    justify-content: space-between;         /* Separa os elementos internos */
-    padding: 160px 5% 100px;                /* Padding superior de 160px para o texto não sumir atrás do menu flutuante */
+    height: 100vh;
+    background-color: var(--marrom);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 160px 5% 100px;
 }
 
-/* Afastamento do texto do herói */
 .heroi-texto { 
-    padding-left: 60px;                     /* Empurra o texto 60px para longe da borda esquerda da tela */
+    padding-left: 60px; 
 } 
 
-/* Texto pequenininho em cima do H1 */
 .heroi-rotulo {
     font-size: 12px;
-    font-weight: 700;                       /* Deixa a letra em negrito */
-    letter-spacing: 4px;                    /* Dá um espaço elegante entre cada letra */
-    color: var(--dourado);                  /* Letras douradas */
-    margin-bottom: 20px;                    /* Separa este texto do título de baixo */
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--dourado);
+    margin-bottom: 20px;
 }
 
-/* Título principal gigante */
 .heroi h1 {
-    font-family: 'Playfair Display', Georgia, serif; /* Usa a fonte mais desenhada/elegante */
-    font-size: 62px;                        /* Letra bem grande */
-    color: white;                           /* Cor branca */
-    line-height: 1.15;                      /* Controla a distância entre uma linha e outra do próprio título */
-    margin-bottom: 28px;                    /* Afasta o título do parágrafo de baixo */
-}
-
-/* Estilo exclusivo da tag <em> que está dentro do H1 */
-.heroi h1 em { 
-    color: var(--dourado-claro);            /* Deixa a palavra "Brandão's Som?" num tom creme claro */
     font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;                     /* Força o texto a ficar deitado (itálico) */
+    font-size: 62px;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 28px;
 }
 
-/* Subtítulo do herói */
+.heroi h1 em { 
+    color: var(--dourado-claro);
+    font-style: italic;
+}
+
 .heroi-subtitulo {
     font-size: 17px;
-    color: #a08060;                         /* Marrom claro acinzentado */
-    line-height: 1.7;                       /* Espaçamento bom entre linhas para leitura */
-    width: 500px;                           /* Limita a largura do texto para ele quebrar linha e não esticar até o fim */
+    color: #a08060; 
+    line-height: 1.7;
+    width: 500px;
 }
 
 /* ────────────────────────────
-   NOSSA HISTÓRIA 
+   ESTILO DA SEÇÃO "NOSSA HISTÓRIA"
 ──────────────────────────── */
-
-/* Container da história */
 .secao-text-historia {
-    display: flex;                          /* Coloca coluna esquerda e coluna direita lado a lado */
-    gap: 80px;                              /* Afasta a coluna do título da coluna do texto por 80px */
-    padding: 100px 8%;                      /* 100px de espaço acima/abaixo, 8% nas laterais da tela */
-    background-color: var(--fundo);         /* Garante o fundo off-white */
-}
-
-/* Coluna esquerda da história */
-.historia-esquerda {
-    flex: 0 0 280px;                        /* Não deixa a caixinha encolher nem crescer além de 280px de largura */
-    position: sticky;                       /* Efeito especial: o título gruda na tela ao rolar a página */
-    top: 120px;                             /* Fica grudado a 120px de distância do topo */
-}
-
-/* Coluna direita da história */
-.historia-direita { 
-    flex: 1;                                /* Faz o texto ocupar todo o espaço restante da linha */
-}
-
-/* ────────────────────────────
-   SEÇÃO DE CONTATO COMPACTA 
-──────────────────────────── */
-
-/* Estilo da seção inteira de contato */
-.secao-contato {
-    padding: 60px 5% 60px;                  /* Espaçamentos para dar respiro, sem estender a página demais */
-    background-color: var(--marrom);         /* Mantém o mesmo fundo claro da história (página contínua) */
-}
-
-/* Caixa central que limita a largura do conteúdo de contato */
-.conteudo-contato {
-    display: flex;                          /* Coloca as caixinhas de info e o formulário lado a lado */
-    gap: 50px;                              /* Distância de 50px entre o lado esquerdo e o direito */
-    max-width: 1100px;                      /* Impede que o conteúdo se espalhe demais em telas de monitores gigantes */
-    margin: 0 auto;                         /* Centraliza essa caixa mestra na tela */
-    align-items: stretch;                   /* TRUQUE: Faz o bloco das caixinhas e o bloco do formulário terem exatamente a mesma altura! */
-}
-
-/* Lado Esquerdo: Bloco das caixinhas */
-.coluna-esquerda {
-    flex: 1;                                /* Ocupa metade do espaço disponível (50%) */
-    display: flex;                          /* Ativa flexbox interno */
-    flex-direction: column;                 /* Alinha os itens um embaixo do outro (Rótulo, Título, Caixa 1, Caixa 2) */
-    justify-content: center;                /* Centraliza tudo verticalmente caso a coluna do lado mude de tamanho */
-}
-
-/* Título "Nosso Contato" */
-.titulo-contato-principal {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 36px;
-    color: var(--fundo);                   /* Cor marrom escura */
-    margin-bottom: 25px;                    /* Espaço antes de começarem as caixinhas */
-}
-
-/* Estilo individual de cada uma das duas caixinhas de informação */
-.caixa-info-pequena {
-    margin-bottom: 16px;                    /* Espaço separando a primeira caixinha da segunda */
-    border: 1px solid rgba(200, 134, 10, 0.3); /* Borda fina dourada com opacidade (bem sutil) */
-    background-color: rgba(200, 134, 10, 0.03); /* Fundo dourado extremamente transparente, dá um charme */
-    padding: 18px;                          /* Espaço interno para o texto não tocar na borda */
-    border-radius: 8px;                     /* Cantos ligeiramente arredondados */
-}
-
-/* Títulos internos das caixinhas menores */
-.caixa-info-pequena h3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--dourado);                  /* Texto dourado */
-    margin-bottom: 6px;                     /* Espaço entre o título e os textos de baixo */
-    text-transform: uppercase;              /* Força todas as letras a ficarem em MAIÚSCULO */
-    letter-spacing: 0.5px;                  /* Pequeno espaço entre letras */
-}
-
-/* Parágrafos dentro das caixinhas menores */
-.caixa-info-pequena p {
-    font-size: 14px;
-    color: #5a4030;                         /* Cor marrom suave */
-    line-height: 1.5;                       /* Altura da linha para os dados de atendimento */
-}
-
-/* Lado Direito: Caixa do Formulário (Onde o usuário digita) */
-.coluna-direita-mensagem {
-    flex: 1;                                /* Ocupa a outra metade do espaço disponível (50%) */
-    border: 1px solid rgba(200, 134, 10, 0.4); /* Borda dourada um pouco mais visível */
-    background-color: #fffdfa;              /* Cor de fundo branca quase imperceptível, para destacar do resto do site */
-    padding: 35px;                          /* Bastante espaço interno para os campos respirarem */
-    border-radius: 16px;                    /* Caixa bem arredondada, exatamente como você fez no desenho do Paint! */
-    display: flex;                          /* Ativa flexbox no formulário */
-    flex-direction: column;                 /* Faz com que o título, os inputs e o botão fiquem UM EMBAIXO DO OUTRO */
-    justify-content: center;                /* Centraliza verticalmente todos os campos */
-    box-shadow: 0 4px 15px rgba(26, 10, 2, 0.05); /* Cria uma sombra bem levinha e moderna atrás da caixa */
-}
-
-/* Título "Mande uma Mensagem" dentro da caixa arredondada */
-.coluna-direita-mensagem h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 22px;
-    color: var(--marrom);
-    margin-bottom: 25px;                    /* Afasta o título do primeiro campo de texto */
-    text-align: center;                     /* Centraliza o texto no meio da caixinha */
-}
-
-/* Estrutura que junta a Label e o Input */
-.campo-input {
     display: flex;
-    flex-direction: column;                 /* Faz a label ("Seu Nome") ficar em cima do campo de digitar */
-    gap: 6px;                               /* Distância de 6px entre a label e o campo */
-    margin-bottom: 18px;                    /* Distância de 18px entre o bloco do Nome e o bloco do E-mail */
+    gap: 80px;
+    padding: 100px 8%;
+    background-color: var(--fundo);
 }
 
-/* Texto indicador (Labels: "Seu Nome", "Seu E-mail") */
-.campo-input label {
-    font-size: 13px;
-    font-weight: 700;                       /* Deixa em negrito */
-    color: #7a5a40;                         /* Tom de marrom médio */
+.historia-esquerda {
+    flex: 0 0 280px;
+    position: sticky;
+    top: 120px;
 }
 
-/* Os campos brancos onde o usuário digita de verdade */
-.coluna-direita-mensagem input {
-    width: 100%;                            /* Faz o campo ocupar toda a largura interna da caixa */
-    border: 1px solid rgba(200, 134, 10, 0.3); /* Borda fina dourada ao redor do campo */
-    padding: 12px 14px;                     /* Espaço confortável para o texto digitado não ficar espremido */
-    font-size: 14px;
-    border-radius: 10px;                    /* Campos com os cantos bem arredondados como no desenho! */
-    outline: none;                          /* Remove aquela borda preta feia que o navegador coloca ao clicar */
-    background-color: #fff;                 /* Fundo totalmente branco para os campos */
-    transition: border-color 0.3s;          /* Pequena animação para quando o usuário clicar no campo */
+.historia-direita { 
+    flex: 1; 
 }
 
-/* Efeito visual de quando o usuário clica dentro do campo para digitar (Focus) */
-.coluna-direita-mensagem input:focus {
-    border-color: var(--dourado);           /* A bordinha do campo fica dourada viva, indicando que está ativo */
-}
-
-/* Botão "Enviar Mensagem" arredondado */
-.coluna-direita-mensagem button {
-    width: 100%;                            /* Botão largo ocupando a caixinha toda */
-    background-color: var(--dourado);       /* Cor de fundo dourada */
-    color: white;                           /* Texto do botão em branco */
-    border: none;                           /* Remove bordas padrões do botão */
-    padding: 14px;                          /* Deixa o botão mais alto e imponente */
-    font-size: 15px;
-    font-weight: 700;                       /* Letras em negrito */
-    cursor: pointer;                        /* Faz o ponteiro do mouse virar a "mãozinha" de clique */
-    border-radius: 10px;                    /* Botão com cantos arredondados combinando com os inputs */
-    transition: background-color 0.3s;      /* Suaviza a mudança de cor no hover */
-    margin-top: 10px;                       /* Empurra o botão um pouco para longe do campo de e-mail */
-}
-
-/* Efeito de passar o mouse no botão de enviar */
-.coluna-direita-mensagem button:hover {
-    background-color: #a06b08;              /* O dourado fica um pouco mais escuro ao passar o mouse */
-}
-
-/* ────────────────────────────
-   ESTILOS COMPARTILHADOS (Classes reutilizáveis)
-──────────────────────────── */
-
-/* Rótulos pequenos e espaçados usados nas seções */
 .rotulo {
     font-size: 11px;
     font-weight: 700;
@@ -290,21 +131,17 @@ body {
     margin-bottom: 12px;
 }
 
-/* Padrão para títulos grandes de seção (como na história) */
 .titulo {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 40px;
-    line-height: 1.2;
-    margin-bottom: 32px;
     color: var(--marrom);
+    margin-bottom: 32px;
 }
 
-/* Altera a cor apenas da tag <span> que estiver dentro de um título */
-.titulo span  { 
+.titulo span { 
     color: var(--dourado); 
 }
 
-/* Parágrafos normais de texto corrido */
 .texto { 
     font-size: 16px; 
     line-height: 1.85; 
@@ -312,42 +149,120 @@ body {
 }
 
 /* ────────────────────────────
-   RODAPÉ 
+   SEÇÃO DE CONTATO MINIMALISTA
 ──────────────────────────── */
-
-/* Bloco final da página */
-.rodape {
-    background-color: #0d0501;              /* Fundo marrom quase preto (o mais escuro do site) */
-    text-align: center;                     /* Centraliza todos os textos e links no meio */
-    padding: 40px 20px;                     /* 40px de espaçamento interno em cima/baixo */
+.secao-contato { 
+    background: var(--marrom); 
+    padding: 80px 5%; 
 }
 
-/* Caixa que segura os links do rodapé */
+.conteudo-contato { 
+    display: flex; 
+    gap: 60px; 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    align-items: center; 
+}
+
+.coluna-esquerda, .coluna-direita-mensagem { 
+    flex: 1; 
+}
+
+.titulo-contato-principal { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 32px; 
+    color: #fff; 
+    margin-bottom: 25px; 
+}
+
+.caixa-info-pequena { 
+    border: 1px solid rgba(200, 134, 10, 0.3); 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin-bottom: 15px; 
+    background-color: rgba(200, 134, 10, 0.05);
+}
+
+.caixa-info-pequena h3 { 
+    color: var(--dourado); 
+    font-size: 14px; 
+    margin-bottom: 5px; 
+    text-transform: uppercase;
+}
+
+.caixa-info-pequena p { 
+    color: #fff; 
+    font-size: 14px; 
+}
+
+/* Lado Direito (Filtro Cápsula) */
+.campo-input label { 
+    display: block; 
+    font-size: 13px; 
+    color: #fff; 
+    margin-bottom: 8px; 
+    text-transform: uppercase;
+}
+
+.coluna-direita-mensagem input, 
+.coluna-direita-mensagem button { 
+    width: 100%; 
+    padding: 14px 20px; 
+    border-radius: 50px; /* Efeito cápsula do desenho */
+    font-size: 14px; 
+}
+
+.coluna-direita-mensagem input { 
+    border: 2px solid rgba(200, 134, 10, 0.4); 
+    background: #fff; 
+    outline: none; 
+}
+
+.coluna-direita-mensagem button { 
+    background: var(--dourado); 
+    color: #fff; 
+    border: none; 
+    font-weight: bold; 
+    cursor: pointer; 
+    margin-top: 15px; 
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.coluna-direita-mensagem button:hover { 
+    background: #a06b08; 
+}
+
+/* ────────────────────────────
+   RODAPÉ (FOOTER)
+──────────────────────────── */
+.rodape {
+    background-color: #0d0501;
+    text-align: center;
+    padding: 40px 20px;
+}
+
 .rodape-links {
     display: flex;
-    justify-content: center;                /* Centraliza os links lado a lado no meio */
-    gap: 32px;                              /* Afasta um link do outro por 32px */
-    margin-bottom: 16px;                    /* Distância entre os links e o texto de copyright abaixo */
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 16px;
 }
 
-/* Cada link do rodapé */
 .rodape-links a {
     color: var(--dourado);
     text-decoration: none;
     font-size: 14px;
     letter-spacing: 2px;
-    text-transform: uppercase;              /* Transforma o texto em maiúsculo */
-    transition: color 0.3s;
+    text-transform: uppercase;
+    transition: 0.3s;
 }
 
-/* Efeito de passar o mouse nos links do rodapé */
 .rodape-links a:hover { 
-    color: var(--dourado-claro);            /* O link muda de dourado para creme claro */
+    color: var(--dourado-claro); 
 }
 
-/* Texto pequeno de direitos autorais do fim da página */
 .rodape-texto { 
-    color: #5a4030;                         /* Marrom escuro bem discreto */
+    color: #5a4030; 
     font-size: 13px; 
-    letter-spacing: 1px; 
 }
