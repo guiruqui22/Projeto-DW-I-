@@ -36,8 +36,6 @@ body {
     justify-content: space-between;
     /* Centraliza os itens verticalmente */
     align-items: center;
-    /* Espaço entre o logo e o menu */
-    gap: 100px;
     /* Espaçamento interno: 10px em cima/baixo, 100px nas laterais */
     padding: 10px 50px;
     /* Posiciona o header em cima de tudo (sobrepõe o banner) */
@@ -159,7 +157,7 @@ body {
 .container-imagem img {
     max-width: 100%;
     height: 100%;
-    object-fit: contain; 
+    
 }
 
 /* Esconde os 4 últimos produtos logo de início */
