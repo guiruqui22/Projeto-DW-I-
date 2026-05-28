@@ -16,7 +16,7 @@
 =========================== */
 
 body {
-    /* Cor de fundo cinza claro para a página toda */
+    /* Cor de fundo marrom para a página toda */
     background-color: #1a0a02;
     font-family: 'Lato', Verdana, sans-serif;
 }
@@ -135,10 +135,9 @@ body {
     display: inline-block;
     vertical-align: top; /* Mantém os topos perfeitamente alinhados */
     text-align: center;
-    box-shadow: 2px 2px 5px rgba(0,0,0,0.02);
-    
     /* Faz o efeito de zoom e a cor mudarem de forma suave */
     transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; 
+    
 }
 
 /* Efeito ao passar o mouse no Card Inteiro (Dá zoom em tudo e fica branco) */
